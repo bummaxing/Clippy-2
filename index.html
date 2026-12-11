@@ -68,6 +68,25 @@ main{max-width:1180px;padding:20px 24px 44px}
 .man #mtabs{display:flex}.man.s0 #mtabs{display:none}.man:not(.s0) #nav{display:none}.man:not(.s0) #mrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.man:not(.s0) #bars,.man:not(.s0) #wiz .n{display:none}
 #mkBack{width:44px;height:44px;background:none;border:0;cursor:pointer}#mkPill{height:40px;padding:0 18px;border:0;border-radius:20px;background:linear-gradient(90deg,#ff2d95,#ff8a3d);color:#fff;font:800 14px system-ui,sans-serif;cursor:pointer}
 #mtabs{background:#1b0833;border-top:1px solid var(--line)}#mtabs button{flex:1;min-height:58px;background:none;border:0;color:#c9b8e6;font:600 11px system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer}#mtabs button.on{color:#ff6aa9;box-shadow:inset 0 3px 0 #ff2d95}#mtabs svg{width:24px;height:24px}
+
+/* Manual editor additions: deliberately scoped so Streamer and TV modes are unaffected. */
+#manualStudio{margin:12px 0 16px;background:#16082b;border:1px solid #382052;border-radius:14px;padding:12px}
+#manualStudio .ms-previewbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#manualStudio .ms-previewbar b{display:block;font-size:14px;color:#fff}
+#manualStudio .ms-previewbar small{display:block;color:#bdaed1;font-size:11px;margin-top:3px}
+#manualStudio .ms-transport{display:flex;gap:6px;align-items:center}
+#manualStudio .ms-transport button{border:1px solid #65447f;background:#281341;color:#fff;border-radius:9px;padding:9px 11px;font:700 12px system-ui;min-height:38px}
+#manualStudio .ms-transport button.primary{background:linear-gradient(90deg,#ff2d95,#ff8a3d);border:0;min-width:82px}
+#manualStudio .ms-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:13px}
+#manualStudio .ms-tool{min-width:0;text-align:center;padding:9px 3px;border-radius:9px;background:#241239;color:#cdbde0;font-size:11px;font-weight:700}
+#manualStudio .ms-tool b{display:block;color:#ff70b1;font-size:13px;margin-bottom:3px}
+#manualStudio .ms-tool small{display:block;color:#a997bd;font-size:9px;font-weight:500;margin-top:3px}
+#manualStudio .ms-tool.active{outline:1px solid #ff4d9f;background:#321344;color:#fff}
+#manualStudio .ms-trackhead{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid #382052}
+#manualStudio .ms-trackhead b{color:#fff;font-size:12px}
+#manualStudio .ms-trackhead span{color:#c8b8d8;font-size:10px}
+#manualStudio .ms-trackhead span:nth-child(2){background:#39204d;border-radius:6px;padding:4px 7px;color:#ffb3d2}
+
 #tlWrap{overflow-x:auto;background:#0e0420;border-radius:10px;padding:0 0 8px}#tlIn{position:relative;height:96px;min-width:100%}
 #tlTicks{position:absolute;left:0;right:0;top:0;height:26px;touch-action:pan-x}.tk{position:absolute;top:6px;font-size:11px;color:#c9b8e6;transform:translateX(3px);white-space:nowrap}.tk:before{content:"";position:absolute;left:-3px;top:-6px;height:6px;border-left:1px solid #4b1f7c}
 #tlSegs{position:absolute;left:0;right:0;top:28px;height:64px;touch-action:none;cursor:ew-resize}.tls{position:absolute;top:0;height:64px;border:2px solid;border-radius:8px;box-sizing:border-box;padding:4px;pointer-events:none}.tls b{display:flex;min-width:20px;width:fit-content;height:20px;padding:0 6px;border-radius:10px;color:#12041f;font-size:12px;align-items:center;justify-content:center}
@@ -144,29 +163,9 @@ input[type=range]::-moz-range-thumb{width:16px;height:30px;border:0;border-radiu
 .hero h1::after{display:none}
 .hero .brand{gap:11px}
 </style>
-
-<style>
-.launchOpen{position:absolute;right:12px;top:calc(50% - 25px);transform:translateY(-50%);margin-right:90px;padding:8px 11px;border:1px solid rgba(255,255,255,.55);border-radius:18px;background:rgba(18,4,31,.65);color:#fff;font:700 12px system-ui;cursor:pointer;z-index:3}
-#launchModal{position:fixed;inset:0;z-index:300;display:none;overflow:auto;background:#12041f;padding:16px 14px 40px}
-#launchModal.on{display:block}
-#launchInner{max-width:700px;margin:0 auto}
-#launchModal .launchHead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 14px}
-#launchModal h2{font-size:23px;margin:0}
-#launchModal .launchCard{background:#1b0833;border:1px solid #4b1f7c;border-radius:16px;padding:15px;margin:12px 0}
-#launchModal label{display:block;margin:11px 0 5px;font-size:13px;color:#eadcff}
-#launchModal input,#launchModal textarea,#launchModal select{width:100%;padding:11px;border:1px solid #4b1f7c;border-radius:10px;background:#0e0420;color:#fff;font:inherit}
-#launchModal textarea{min-height:78px}
-#launchModal .launchGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#launchModal .launchBtn{border:0;border-radius:11px;padding:12px;background:linear-gradient(90deg,#ff2d95,#ff8a3d);color:#fff;font-weight:800;cursor:pointer}
-#launchModal .launchBtn.alt{background:#2a0f4d;border:1px solid #19e6d4;color:#c9fff9}
-#launchModal .launchOut{white-space:pre-wrap;overflow-wrap:anywhere;background:#0e0420;border:1px solid #4b1f7c;border-radius:10px;padding:11px;margin:8px 0;color:#fff}
-#launchModal .platform{border-top:1px solid #4b1f7c;padding-top:12px;margin-top:12px}
-#launchModal .muted{font-size:12px;color:#c9b8e6;line-height:1.5}
-@media(max-width:500px){.launchOpen{right:9px;margin-right:78px;padding:7px 8px;font-size:10px}.hero .brand{padding-right:0}}
-</style>
 </head>
 <body><canvas id="mini" width="180" height="320" title="Live preview: drag to move it, tap to jump to the full preview"></canvas><main>
-<div class="hero"><svg class="heroart" viewBox="0 0 400 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset=".55" stop-color="#ff8a3d"/><stop offset="1" stop-color="#ff2d95"/></linearGradient><mask id="sm"><rect width="400" height="140" fill="#fff"/><rect y="100" width="400" height="2.5" fill="#000"/><rect y="108" width="400" height="3.5" fill="#000"/><rect y="117" width="400" height="4.5" fill="#000"/></mask></defs><circle cx="285" cy="112" r="52" fill="url(#sg)" mask="url(#sm)"/><rect y="126" width="400" height="14" fill="#12041f"/><g stroke="#12041f" fill="none" stroke-linecap="round"><path d="M40 134C44 108 38 90 47 66" stroke-width="4"/><path d="M47 66C32 54 16 58 6 72M47 66C36 50 22 44 8 46M47 66C58 52 74 50 88 58M47 66C60 62 76 68 84 80M47 66C46 54 50 44 58 38" stroke-width="3"/><path d="M362 134C358 112 366 94 356 72" stroke-width="4"/><path d="M356 72C372 60 388 64 398 78M356 72C368 56 382 50 396 52M356 72C344 58 328 56 314 64M356 72C342 68 326 74 318 86M356 72C358 60 354 50 346 44" stroke-width="3"/></g></svg><div class="brand"><div class="logo"><svg width="44" height="44" viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="ib" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f1175"/><stop offset="1" stop-color="#150629"/></linearGradient><linearGradient id="is" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset=".5" stop-color="#ff8a3d"/><stop offset="1" stop-color="#ff2d95"/></linearGradient><linearGradient id="ie" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff2d95"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient><linearGradient id="ig" gradientUnits="userSpaceOnUse" x1="38" y1="34" x2="57" y2="57"><stop offset="0" stop-color="#ff2d95"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient><mask id="im"><rect width="64" height="64" fill="#fff"/><rect y="41" width="64" height="2" fill="#000"/><rect y="46.5" width="64" height="2.8" fill="#000"/><rect y="52.5" width="64" height="3.6" fill="#000"/></mask></defs><rect x="1.5" y="1.5" width="61" height="61" rx="17" fill="url(#ib)" stroke="url(#ie)" stroke-width="3"/><circle cx="31" cy="32" r="20" fill="url(#is)" mask="url(#im)"/><path d="M25.5 20.5L43 31.5L25.5 42.5Z" fill="#fff" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"/><g stroke="url(#ig)" stroke-width="6" stroke-linecap="round"><circle cx="42.5" cy="52" r="3.6"/><circle cx="52" cy="52" r="3.6"/><path d="M44 48.4L52.6 36.5M50.6 48.4L42 36.5"/></g><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="42.5" cy="52" r="3.6"/><circle cx="52" cy="52" r="3.6"/><path d="M44 48.4L52.6 36.5M50.6 48.4L42 36.5"/></g></svg></div><div><h1>Clippy</h1><div class="sub">Turn long videos into shorts</div></div><button type="button" id="launchOpen" class="launchOpen">Creator Launchpad</button><button type="button" id="modeChip" aria-label="Change mode"><span>Mode</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5l3 3 3-3"/></svg></button></div></div>
+<div class="hero"><svg class="heroart" viewBox="0 0 400 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset=".55" stop-color="#ff8a3d"/><stop offset="1" stop-color="#ff2d95"/></linearGradient><mask id="sm"><rect width="400" height="140" fill="#fff"/><rect y="100" width="400" height="2.5" fill="#000"/><rect y="108" width="400" height="3.5" fill="#000"/><rect y="117" width="400" height="4.5" fill="#000"/></mask></defs><circle cx="285" cy="112" r="52" fill="url(#sg)" mask="url(#sm)"/><rect y="126" width="400" height="14" fill="#12041f"/><g stroke="#12041f" fill="none" stroke-linecap="round"><path d="M40 134C44 108 38 90 47 66" stroke-width="4"/><path d="M47 66C32 54 16 58 6 72M47 66C36 50 22 44 8 46M47 66C58 52 74 50 88 58M47 66C60 62 76 68 84 80M47 66C46 54 50 44 58 38" stroke-width="3"/><path d="M362 134C358 112 366 94 356 72" stroke-width="4"/><path d="M356 72C372 60 388 64 398 78M356 72C368 56 382 50 396 52M356 72C344 58 328 56 314 64M356 72C342 68 326 74 318 86M356 72C358 60 354 50 346 44" stroke-width="3"/></g></svg><div class="brand"><div class="logo"><svg width="44" height="44" viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="ib" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f1175"/><stop offset="1" stop-color="#150629"/></linearGradient><linearGradient id="is" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset=".5" stop-color="#ff8a3d"/><stop offset="1" stop-color="#ff2d95"/></linearGradient><linearGradient id="ie" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff2d95"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient><linearGradient id="ig" gradientUnits="userSpaceOnUse" x1="38" y1="34" x2="57" y2="57"><stop offset="0" stop-color="#ff2d95"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient><mask id="im"><rect width="64" height="64" fill="#fff"/><rect y="41" width="64" height="2" fill="#000"/><rect y="46.5" width="64" height="2.8" fill="#000"/><rect y="52.5" width="64" height="3.6" fill="#000"/></mask></defs><rect x="1.5" y="1.5" width="61" height="61" rx="17" fill="url(#ib)" stroke="url(#ie)" stroke-width="3"/><circle cx="31" cy="32" r="20" fill="url(#is)" mask="url(#im)"/><path d="M25.5 20.5L43 31.5L25.5 42.5Z" fill="#fff" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"/><g stroke="url(#ig)" stroke-width="6" stroke-linecap="round"><circle cx="42.5" cy="52" r="3.6"/><circle cx="52" cy="52" r="3.6"/><path d="M44 48.4L52.6 36.5M50.6 48.4L42 36.5"/></g><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="42.5" cy="52" r="3.6"/><circle cx="52" cy="52" r="3.6"/><path d="M44 48.4L52.6 36.5M50.6 48.4L42 36.5"/></g></svg></div><div><h1>Clippy</h1><div class="sub">Turn long videos into shorts</div></div><button type="button" id="modeChip" aria-label="Change mode"><span>Mode</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5l3 3 3-3"/></svg></button></div></div>
 <div class="small warning hidden" id="compat"></div>
 
 <div class="panel"><div class="step">STEP 1</div><h2>Choose your stream video</h2><div class="grp"><div class="gt">Your video</div><input class="file" id="file" type="file" accept="video/*,.mkv"><select id="mode" style="display:none" aria-hidden="true" tabindex="-1"><option value="game">Gameplay (facecam)</option><option value="tv">TV show</option><option value="manual">Manual clipping</option></select><div id="countBox"><label for="count">Number of shorts</label><input id="count" type="number" min="1" max="100" value="10"><div class="small">TV mode: how many moments to find. Even splits: the most shorts to make.</div></div><video id="source" controls playsinline preload="auto" class="hidden"></video><div class="small" id="fileInfo">Your video stays on this device.</div><div class="small">Works best in Chrome. Under about 250 MB and 30 min runs smoothest; bigger files get slower captions and may run out of memory on a phone.</div><div class="small warning hidden" id="sizeWarn"></div></div>
@@ -178,7 +177,16 @@ input[type=range]::-moz-range-thumb{width:16px;height:30px;border:0;border-radiu
 <div class="small" id="plan">Load a video to see the plan.</div>
 <div class="small">Splits the range into equal pieces no longer than the length above (10 s minimum). Leave start and end alone to split the whole video.</div></div></div>
 
-<div class="panel" id="manPanel" style="display:none"><div class="step">MANUAL</div><h2>Cut your clips</h2>
+<div class="panel" id="manPanel" style="display:none"><div class="step">MANUAL EDITOR</div><h2>Your editing workspace</h2>
+<div id="manualStudio">
+  <div class="ms-previewbar"><div><b>Preview controls</b><small>Play your video and move through it frame by frame.</small></div><div class="ms-transport">
+    <button type="button" id="msBack" aria-label="Back 5 seconds">−5s</button>
+    <button type="button" id="msPlay" class="primary" aria-label="Play or pause">▶ Play</button>
+    <button type="button" id="msForward" aria-label="Forward 5 seconds">+5s</button>
+  </div></div>
+  <div class="ms-tools"><span class="ms-tool active"><b>01</b> Clips</span><span class="ms-tool"><b>02</b> Audio <small>Next update</small></span><span class="ms-tool"><b>03</b> Text <small>Next update</small></span><span class="ms-tool"><b>04</b> Effects <small>Next update</small></span></div>
+  <div class="ms-trackhead"><b>Tracks</b><span>Video clips</span><span>Audio and text tracks will be added in later stages.</span></div>
+</div>
 <div class="grp"><div class="gt">Timeline</div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b id="tlTime" style="font-size:14px">0:00 / 0:00</b><span id="tlHint">Pinch to zoom</span></div>
 <div id="tlWrap"><div id="tlIn"><div id="tlTicks"></div><div id="tlSegs"></div><div id="tlHead"></div></div></div>
 <div class="small" id="tlNote" style="margin-top:8px">Pinch to zoom. Move the white line (play, or drag on the blocks), then tap Split. Drag a block edge to trim.</div>
@@ -885,6 +893,13 @@ function tlSplit(){const t=v.currentTime||0,i=MS.findIndex(s=>t>s.a+TLMIN&&t<s.b
 function tlRemove(i){if(!MS[i])return;tlSnap();MS.splice(i,1);tlDraw()}
 function tlPlay(i){const s=MS[i];if(!s)return;v.currentTime=s.a;tlStop=s.b;v.play()}
 function tlZoom(f){const d=tlD();if(!d)return;const w=$('tlWrap'),t=v.currentTime||0;TZ=Math.max(1,Math.min(64,TZ*f));tlDraw();w.scrollLeft=Math.max(0,t/d*w.clientWidth*TZ-w.clientWidth/2)}
+// Manual-only preview transport. No shared Streamer/TV controls are changed.
+$('msPlay').addEventListener('click',()=>{if(v.paused){v.play().catch(()=>{});}else v.pause()});
+$('msBack').addEventListener('click',()=>{v.currentTime=Math.max(0,(v.currentTime||0)-5);tlHead()});
+$('msForward').addEventListener('click',()=>{v.currentTime=Math.min(tlD(),(v.currentTime||0)+5);tlHead()});
+const msPlayLabel=()=>{const b=$('msPlay');if(b)b.textContent=v.paused?'▶ Play':'Ⅱ Pause'};
+v.addEventListener('play',msPlayLabel);v.addEventListener('pause',msPlayLabel);v.addEventListener('ended',msPlayLabel);
+
 function tlX(e){const r=$('tlSegs').getBoundingClientRect(),d=tlD();return Math.max(0,Math.min(d,(e.clientX-r.left)/r.width*d))}
 $('tlSplit').addEventListener('click',tlSplit);
 $('tlDel').addEventListener('click',()=>{const t=v.currentTime||0,i=MS.findIndex(s=>t>=s.a&&t<=s.b);if(i<0){tlNote('Move the white line onto the block you want to delete.');return}tlRemove(i)});
@@ -961,76 +976,4 @@ $('mode').addEventListener('change',chip);
 let saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
 if(saved&&LAB[saved]){setMode(saved);$('mmRem').checked=true}else{chip();openM(false)}}
 })();
-</script>
-<div id="launchModal" aria-hidden="true">
- <div id="launchInner">
-  <div class="launchHead"><div><div class="eyebrow">CLIPPY CREATOR TOOLS</div><h2>Creator Launchpad</h2></div><button type="button" class="launchBtn alt" id="launchClose">Close</button></div>
-  <p class="muted">Enter your creator details once and Clippy will prepare profile text for each platform. Nothing is sent anywhere; this runs in your browser.</p>
-  <div class="launchCard">
-   <h3>1. Your creator profile</h3>
-   <label for="clName">Display name</label><input id="clName" maxlength="60" placeholder="e.g. Bum Maxing">
-   <label for="clHandle">Username / handle (without @)</label><input id="clHandle" maxlength="30" placeholder="e.g. bummaxing">
-   <label for="clNiche">What do you create?</label><input id="clNiche" maxlength="80" placeholder="e.g. GTA, gaming clips and funny moments">
-   <label for="clStyle">Your style</label><select id="clStyle"><option>Funny and entertaining</option><option>Gaming highlights</option><option>Helpful tips and tutorials</option><option>News and updates</option><option>Relaxed and personal</option></select>
-   <label for="clBio">Anything specific to mention? (optional)</label><textarea id="clBio" maxlength="180" placeholder="New clips, streams, upload schedule, etc."></textarea>
-   <button type="button" class="launchBtn" id="clGenerate" style="width:100%;margin-top:14px">Generate my profiles</button>
-  </div>
-  <div class="launchCard" id="clResults" hidden>
-   <h3>2. Your platform-ready profiles</h3>
-   <p class="muted">Review each version before using it. Character limits and platform rules can change.</p>
-   <div id="clOutputs"></div>
-  </div>
-  <div class="launchCard">
-   <h3>3. Create your accounts</h3>
-   <p class="muted">Open each platform's official signup page and complete its own signup and email/phone verification. Clippy cannot create accounts or handle passwords for you. Follow each service's minimum-age rules; don't enter a false birth date.</p>
-   <div class="launchGrid">
-    <a class="launchBtn" href="https://www.tiktok.com/signup" target="_blank" rel="noopener">TikTok signup ↗</a>
-    <a class="launchBtn" href="https://www.instagram.com/accounts/emailsignup/" target="_blank" rel="noopener">Instagram signup ↗</a>
-    <a class="launchBtn" href="https://x.com/i/flow/signup" target="_blank" rel="noopener">X signup ↗</a>
-    <a class="launchBtn" href="https://www.facebook.com/reg/" target="_blank" rel="noopener">Facebook signup ↗</a>
-   </div>
-  </div>
-  <p class="muted">Privacy: don't type social-media passwords or email passwords into Clippy. This tool doesn't ask for them, and your profile details aren't saved automatically.</p>
- </div>
-</div>
-<script>
-(()=>{
- const modal=document.getElementById('launchModal');
- const open=document.getElementById('launchOpen');
- const close=document.getElementById('launchClose');
- if(!modal||!open||!close)return;
- const show=()=>{modal.classList.add('on');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'};
- const hide=()=>{modal.classList.remove('on');modal.setAttribute('aria-hidden','true');document.body.style.overflow=''};
- open.addEventListener('click',show);close.addEventListener('click',hide);
- modal.addEventListener('click',e=>{if(e.target===modal)hide()});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('on'))hide()});
- const val=id=>document.getElementById(id).value.trim();
- const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- document.getElementById('clGenerate').addEventListener('click',()=>{
-  const name=val('clName'),handle=val('clHandle').replace(/^@/,'').replace(/\s+/g,''),niche=val('clNiche'),style=val('clStyle'),extra=val('clBio');
-  if(!name||!handle||!niche){alert('Please add your display name, username and creator topic first.');return}
-  const base=`${name} | ${niche}. ${style.toLowerCase()}.${extra?' '+extra:''}`;
-  const tag='@'+handle;
-  const data=[
-   ['TikTok','Short bio',`${name} 🎮\n${niche}\n${extra||'Follow for new clips!'}`,80],
-   ['Instagram','Bio',`${name} | ${niche}\n${extra||'New posts and clips'}\n${tag}`,150],
-   ['X','Bio',`${name} — ${niche}. ${extra||'Clips, updates and more.'}`,160],
-   ['Facebook','Intro',`${base} Follow for new posts, clips and updates.`,255]
-  ];
-  const out=document.getElementById('clOutputs');out.innerHTML='';
-  data.forEach(([platform,label,text,limit],i)=>{
-   const wrap=document.createElement('div');wrap.className='platform';
-   const clipped=text.slice(0,limit);
-   wrap.innerHTML=`<b>${platform} · ${label}</b><div class="launchOut">${esc(clipped)}</div><div class="muted">${[...clipped].length}/${limit} characters${text.length>limit?' · shortened to fit the guide':''}</div><button type="button" class="launchBtn alt" data-copy="${i}">Copy ${platform} text</button>`;
-   out.append(wrap);
-  });
-  out.querySelectorAll('[data-copy]').forEach((b,i)=>b.addEventListener('click',async()=>{
-   const text=data[i][2].slice(0,data[i][3]);
-   try{await navigator.clipboard.writeText(text);b.textContent='Copied!'}catch(e){b.textContent='Copy unavailable — select the text above'}
-  }));
-  document.getElementById('clResults').hidden=false;
-  document.getElementById('clResults').scrollIntoView({behavior:'smooth',block:'start'});
- });
-})();
-</script>
-</body></html>
+</script></body></html>
