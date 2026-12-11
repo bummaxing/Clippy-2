@@ -114,6 +114,24 @@ main{max-width:1180px;padding:20px 24px 44px}
 .umn{min-height:0;margin:2px 2px 0;color:#ffd1e8;font-size:14px;white-space:pre-wrap;word-break:break-word}.umn:empty{display:none}.bar{display:none;height:5px;border-radius:3px;background:#3a1366;overflow:hidden;margin:10px 2px 0}.bar.on{display:block}.bar i{display:block;height:100%;width:40%;border-radius:3px;background:linear-gradient(90deg,#ff2d95,#ff8a3d);animation:bar 1.1s ease-in-out infinite}@keyframes bar{0%{margin-left:-40%}100%{margin-left:100%}}
 /* timeline */
 #tlWrap{touch-action:none}#tlTicks{touch-action:none;cursor:grab;height:30px}#tlHint{font-size:12px;font-weight:700;color:#19e6d4;background:#2a0f4d;border:1px solid #4b1f7c;border-radius:12px;padding:5px 10px}
+
+#manualStudio .ms-tool{border:0;cursor:pointer;font-family:inherit}
+#manualStudio .ms-textbox{margin-top:12px;padding:12px;background:#211035;border:1px solid #51306d;border-radius:11px}
+#manualStudio .ms-texttop{display:flex;flex-direction:column;gap:3px;margin-bottom:10px}
+#manualStudio .ms-texttop b{font-size:13px;color:#fff}
+#manualStudio .ms-texttop small,#manualStudio .ms-help{font-size:10px;color:#bba9cf}
+#manualStudio .ms-textbox label{display:block;color:#e7d9f4;font-size:11px;font-weight:700;margin:8px 0 5px}
+#manualStudio .ms-textbox input[type=text],#manualStudio .ms-textbox select{width:100%;min-height:40px;border:1px solid #65447f;border-radius:8px;background:#120820;color:#fff;padding:8px;font:14px system-ui}
+#manualStudio .ms-textgrid{display:grid;grid-template-columns:1fr 1.2fr;gap:10px;align-items:end}
+#manualStudio .ms-check{display:flex!important;align-items:center;gap:7px;line-height:1.35;padding-bottom:9px}
+#manualStudio .ms-check input{accent-color:#ff2d95}
+#manualStudio .ms-textactions{display:flex;gap:8px;margin-top:10px}
+#manualStudio .ms-textactions button{flex:1;min-height:40px;border:1px solid #754b91;border-radius:8px;background:#39204d;color:#fff;font-weight:800}
+#manualStudio .ms-textactions #msTitleApply{background:linear-gradient(90deg,#ff2d95,#ff8a3d);border:0}
+#manualStudio .ms-help{display:block;margin-top:9px;line-height:1.45}
+#manualStudio .ms-audiobox{margin-top:12px;padding:12px;background:#211035;border:1px solid #51306d;border-radius:11px}#manualStudio .ms-audiobox b{font-size:13px;color:#fff}#manualStudio .ms-audiobox label{display:block;color:#e7d9f4;font-size:11px;font-weight:700;margin:9px 0 5px}#manualStudio .ms-audiobox input[type=file]{width:100%;color:#d9c9e8;font-size:11px}#manualStudio .ms-audiobox input[type=range]{width:100%;accent-color:#ff2d95}#manualStudio .ms-audioactions{display:flex;gap:8px;margin-top:9px}#manualStudio .ms-audioactions button{flex:1;min-height:38px;border:1px solid #754b91;border-radius:8px;background:#39204d;color:#fff;font-weight:800}#manualStudio .ms-audiostatus{font-size:10px;color:#c8b8d8;line-height:1.4;margin-top:8px}#manualStudio .ms-clipmove{display:flex;gap:4px;margin-left:auto}#manualStudio .ms-clipmove button{border:1px solid #65447f;background:#281341;color:#fff;border-radius:6px;min-width:30px;min-height:30px;font-weight:800}
+#manualStudio .ms-effectbox{margin-top:12px;padding:12px;background:#211035;border:1px solid #51306d;border-radius:11px}#manualStudio .ms-effectbox b{font-size:13px;color:#fff}#manualStudio .ms-effectbox label{display:block;color:#e7d9f4;font-size:11px;font-weight:700;margin:9px 0 5px}#manualStudio .ms-effectbox select{width:100%;min-height:40px;border:1px solid #65447f;border-radius:8px;background:#120820;color:#fff;padding:8px;font:14px system-ui}#manualStudio .ms-effectbox small{display:block;color:#bba9cf;font-size:10px;line-height:1.45;margin-top:9px}
+
 /* cut tool is not part of manual mode */
 /* manual mode header */
 .man:not(.s0) #wiz{display:grid;grid-template-columns:42px minmax(0,1fr) auto;grid-template-areas:"b t p" "b s p";align-items:center;column-gap:12px;padding:10px 14px;background:linear-gradient(180deg,#1d0838,#12041f);border-bottom:1px solid rgba(75,31,124,.75)}
@@ -184,12 +202,43 @@ input[type=range]::-moz-range-thumb{width:16px;height:30px;border:0;border-radiu
     <button type="button" id="msPlay" class="primary" aria-label="Play or pause">▶ Play</button>
     <button type="button" id="msForward" aria-label="Forward 5 seconds">+5s</button>
   </div></div>
-  <div class="ms-tools"><span class="ms-tool active"><b>01</b> Clips</span><span class="ms-tool"><b>02</b> Audio <small>Next update</small></span><span class="ms-tool"><b>03</b> Text <small>Next update</small></span><span class="ms-tool"><b>04</b> Effects <small>Next update</small></span></div>
-  <div class="ms-trackhead"><b>Tracks</b><span>Video clips</span><span>Audio and text tracks will be added in later stages.</span></div>
+  <div class="ms-tools"><button type="button" class="ms-tool active" id="msClipsTab"><b>01</b> Clips</button><button type="button" class="ms-tool" id="msAudioTab"><b>02</b> Audio <small>Music track</small></button><button type="button" class="ms-tool" id="msTextTab"><b>03</b> Text</button><button type="button" class="ms-tool" id="msEffectsTab"><b>04</b> Effects <small>Coming later</small></button></div>
+  <div class="ms-trackhead"><b>Tracks</b><span>Video clips</span><span>Text overlay controls are now available below.</span></div>
+  <section class="ms-textbox" id="msTextBox" aria-label="Manual text editor">
+    <div class="ms-texttop"><b>Text overlay</b><small>Add a title that appears on your exported clips.</small></div>
+    <label for="msTitle">Your text</label>
+    <input id="msTitle" type="text" maxlength="90" placeholder="Type a title…">
+    <div class="ms-textgrid">
+      <div><label for="msTitleDuration">Show for</label><select id="msTitleDuration"><option value="1">1 second</option><option value="2">2 seconds</option><option value="3" selected>3 seconds</option><option value="4">4 seconds</option><option value="5">5 seconds</option><option value="6">6 seconds</option><option value="8">8 seconds</option></select></div>
+      <label class="ms-check"><input id="msTitleWhole" type="checkbox"> Keep it on screen for the whole clip</label>
+    </div>
+    <div class="ms-textactions"><button type="button" id="msTitleApply">Apply text</button><button type="button" id="msTitleClear">Clear</button></div>
+    <small class="ms-help" id="msTextHelp">Your title uses Clippy's existing title styling. You can customise its font, colour and animation in the Title tab.</small>
+  </section>
+  <section class="ms-audiobox" id="msAudioBox" aria-label="Manual background music editor" hidden>
+    <b>Background music</b>
+    <label for="msVideoVolume">Original video sound: <span id="msVideoVolVal">100%</span></label>
+    <input id="msVideoVolume" type="range" min="0" max="100" value="100">
+    <label for="msAudioFile">Choose an audio file</label>
+    <input id="msAudioFile" type="file" accept="audio/*">
+    <label for="msAudioVolume">Music volume: <span id="msAudioVolVal">35%</span></label>
+    <input id="msAudioVolume" type="range" min="0" max="100" value="35">
+    <label for="msAudioStart">Start music at (seconds)</label>
+    <input id="msAudioStart" type="number" min="0" step="0.1" value="0" style="width:100%;min-height:38px;border:1px solid #65447f;border-radius:8px;background:#120820;color:#fff;padding:8px;font:14px system-ui">
+    <div class="ms-textgrid"><div><label for="msAudioFadeIn">Fade in (seconds)</label><input id="msAudioFadeIn" type="number" min="0" max="10" step="0.5" value="0" style="width:100%;min-height:38px;border:1px solid #65447f;border-radius:8px;background:#120820;color:#fff;padding:8px;font:14px system-ui"></div><div><label for="msAudioFadeOut">Fade out (seconds)</label><input id="msAudioFadeOut" type="number" min="0" max="10" step="0.5" value="0" style="width:100%;min-height:38px;border:1px solid #65447f;border-radius:8px;background:#120820;color:#fff;padding:8px;font:14px system-ui"></div></div>
+    <div class="ms-audioactions"><button type="button" id="msAudioPreview">Preview music</button><button type="button" id="msAudioRemove">Remove music</button></div>
+    <div class="ms-audiostatus" id="msAudioStatus">Music will be mixed into exported clips in Manual Mode. It follows the original video timeline and supports volume, start position and fades.</div>
+  </section>
+  <section class="ms-effectbox" id="msEffectsBox" aria-label="Manual video effects" hidden>
+    <b>Video effects</b>
+    <label for="msEffect">Choose a look</label>
+    <select id="msEffect"><option value="none">Original</option><option value="mono">Black &amp; white</option><option value="warm">Warm vintage</option><option value="contrast">High contrast</option><option value="bright">Brighter</option><option value="soft">Soft focus</option></select>
+    <small>Effects apply to the video picture in the preview and Manual Mode exports. Text and captions stay clear. Streamer and TV modes are not affected.</small>
+  </section>
 </div>
 <div class="grp"><div class="gt">Timeline</div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b id="tlTime" style="font-size:14px">0:00 / 0:00</b><span id="tlHint">Pinch to zoom</span></div>
 <div id="tlWrap"><div id="tlIn"><div id="tlTicks"></div><div id="tlSegs"></div><div id="tlHead"></div></div></div>
-<div class="small" id="tlNote" style="margin-top:8px">Pinch to zoom. Move the white line (play, or drag on the blocks), then tap Split. Drag a block edge to trim.</div>
+<div class="small" id="tlNote" style="margin-top:8px">Pinch to zoom. Move the white line, then Split. Drag a block edge to trim. Use ↑ and ↓ to change export order, ＋ to duplicate a clip. Shortcuts: Space = play/pause, S = split, Z = undo.</div><div class="small" id="tlSaveNote" style="margin-top:5px;color:#bba9cf">Your clip edits are saved in this browser. To restore them after reopening, choose the same video again.</div>
 <div style="display:flex;gap:8px;margin-top:10px"><button type="button" class="btn" id="tlSplit" style="flex:1;margin:0">Split here</button><button type="button" class="btn secondary" id="tlDel" style="flex:1;margin:0">Delete</button><button type="button" class="btn secondary" id="tlUndo" style="flex:1;margin:0">Undo</button></div></div>
 <div class="grp"><div class="gt">Your shorts</div><div id="tlList"></div></div></div>
 <div class="panel hidden" id="tvPanel"><div class="step">HIGHLIGHTS</div><h2>Find funny or shocking moments, or pick your own clips</h2><div class="grp"><div class="gt">Find the best moments</div><label class="chk"><input type="checkbox" id="swearBoost" checked> Rank swearing and lewd words higher</label><button class="btn secondary" id="find">Find moments</button><div class="status" id="tvStatus"></div></div><div class="grp"><div class="gt">Your list of clips</div><label class="chk"><input type="checkbox" id="useList"> Use this list instead of even splits</label><div id="found"></div><div class="small">Moments are found by sound (laughter, applause, gasps, loud spikes), not by understanding jokes, so review the list and untick misses. Shorts are 9:16 for TikTok, Shorts and Reels. Only clip shows you have the rights to post.</div></div></div>
@@ -228,7 +277,7 @@ const $=id=>document.getElementById(id),v=$('source'),pv=$('pv'),pctx=pv.getCont
 function exOn(w,hh){exC.width=w;exC.height=hh;exX.setTransform(w/W,0,0,hh/H,0,0);ctx=exX;exBits=w>=1080?12e6:8e6}
 function exOff(){ctx=pctx;SRC=v;FT=null}
 const mini=$('mini'),mctx=mini.getContext('2d');let MI=null,BI=null,miniOn=false,mQ=0,demoT=-1;
-let OVR=null,MS=[],MH=[],TZ=1,tlDrag=null,tlStop=null;let url=null,busy=false,cancel=false,B={f:[0,0,W,384],g:[0,384,W,896]},drag=null,GR=null,CP={x:360,y:1088},HP={x:360,y:256},MP={x:W-170,y:64},HB={h:null,m:null},clipEnd=0,moments=[],capG=[],capBase=0,asr=null,bgT=0;
+let OVR=null,MS=[],MH=[],TZ=1,tlDrag=null,tlStop=null,msAudio=null,msAudioUrl=null,msAudioNode=null,msAudioOffset=0,msAudioVolume=.35,msVideoVolume=1,msAudioTimer=null,msAudioUserPaused=false,tlSaveTimer=null;let url=null,busy=false,cancel=false,B={f:[0,0,W,384],g:[0,384,W,896]},drag=null,GR=null,CP={x:360,y:1088},HP={x:360,y:256},MP={x:W-170,y:64},HB={h:null,m:null},clipEnd=0,moments=[],capG=[],capBase=0,asr=null,bgT=0;
 const num=(id,d)=>{const x=Number($(id).value);return Number.isFinite(x)?x:d};
 const say=t=>{$('status').textContent=t;$('tvStatus').textContent=t},tv=()=>$('mode').value==='tv',fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 const rng=()=>({s:Math.max(0,num('start',0)),e:Math.min(v.duration||0,num('end',v.duration||0)),L:Math.min(30,Math.max(10,num('len',30)))});
@@ -295,9 +344,11 @@ mini.addEventListener('pointermove',e=>{if(!md)return;const dx=e.clientX-md.x,dy
 mini.addEventListener('pointerup',()=>{const m=md&&md.m;md=null;mini.style.cursor='grab';if(m){try{localStorage.setItem('clipperMini',JSON.stringify([parseFloat(mini.style.left),parseFloat(mini.style.top)]))}catch(e){}}else pv.scrollIntoView({behavior:'smooth',block:'center'})});
 addEventListener('resize',clampMini);
 function drawMain(){if(OVR){ctx.imageSmoothingQuality='medium';ctx.drawImage(SRC,0,0,W,H);const tt=curT()-capBase;if(tt<num('hkDur',3)||$('hkWhole').checked)hookDraw(OVR.text,tt,false);return}if(!v.videoWidth)return;if(!busy)drawSrc();const vw=SRC===v?v.videoWidth:SRC.displayWidth,vh=SRC===v?v.videoHeight:SRC.displayHeight,face=$('useFace').checked&&!tv();ctx.imageSmoothingQuality=busy?'medium':'high';ctx.fillStyle='#050505';ctx.fillRect(0,0,W,H);
+ctx.save();if(isMan()){const fx=$('msEffect')?.value||'none',filters={none:'none',mono:'grayscale(1)',warm:'sepia(.72) saturate(1.2)',contrast:'contrast(1.28) saturate(1.08)',bright:'brightness(1.16)',soft:'blur(1px)'};ctx.filter=filters[fx]||'none'}
 if(tv()||fitW()){cover(0,0,vw,vh,[0,0,72,128],.5,.5,1,bgc);ctx.drawImage(bg,-60,-60,W+120,H+120);const h=W*vh/vw;ctx.drawImage(SRC,0,(H-h)/2,W,h)}
 else{cover(0,0,vw,vh,face?B.g:[0,0,W,H],num('gx',50)/100,num('gy',50)/100,Math.max(1,num('gz',1)));
 if(face){const cx=Math.min(vw-1,num('fx',0)/100*vw),cy=Math.min(vh-1,num('fy',0)/100*vh),cw=Math.max(1,Math.min(vw-cx,num('fw',30)/100*vw)),ch=Math.max(1,Math.min(vh-cy,num('fh',35)/100*vh));cover(cx,cy,cw,ch,B.f,.5,.5,1);if(B.f[2]<W-1){ctx.strokeStyle='#fff';ctx.lineWidth=4;ctx.strokeRect(...B.f)}}}
+ctx.restore();
 const t=curT()-capBase-num('capOff',0),gi=capG.findLastIndex(x=>x.s-.05<=t),g=capG[gi];
 if(capG.length){if(g&&t<Math.min(g.e+.2,capG[gi+1]?capG[gi+1].s-.05:1e9))groupDraw(g,t)}else{const cap=manualPrev();if(cap)words(cap,CP.y,36,CP.x);else if(!busy&&($('autocap').checked||$('useSubs').checked)){const n=Math.max(1,Math.min(3,num('capWords',1)));groupDraw({w:[{t:'your',s:0},{t:'captions',s:.5},{t:'here',s:1}].slice(0,n),s:0,e:2},.6)}}
 const tt=busy?curT()-capBase:0,hk=hookFor(),mk=$('mark').value.trim();
@@ -737,7 +788,7 @@ SW2=['fuck','fucking','fucked','fucker','motherfucker','shit','shitty','bullshit
 LW=['sex','sexy','horny','naked','nude','boobs','tits','titties','pussy','cock','balls','cum','porn','dildo','thicc','orgasm','kinky','nsfw'];
 const sw=w=>{const t=w.toLowerCase().replace(/[^a-z*]/g,'');if(!t)return 0;const m=L=>L.some(k=>t===k||t===k+'s'||t===k+'ed'||t===k+'ing'||t===k+'in'||(t.length>3&&new RegExp('^'+k[0]+'\\*+'+k.slice(-1)+'[a-z]*$').test(t)));return m(SW2)||m(LW)?2:m(SW1)?1:0},
 wscore=ws=>(ws||[]).reduce((n,x)=>n+sw(x.t),0);
-async function graph(){if(!GR){const ac=new AudioContext(),src=ac.createMediaElementSource(v),an=ac.createAnalyser(),mon=ac.createGain(),zero=ac.createGain(),dst=ac.createMediaStreamDestination();an.fftSize=2048;zero.gain.value=0;src.connect(an);an.connect(zero);zero.connect(ac.destination);src.connect(mon);mon.connect(ac.destination);src.connect(dst);GR={ac,src,an,mon,zero,dst}}if(GR.ac.state==='suspended')await GR.ac.resume();return GR}
+async function graph(){if(!GR){const ac=new AudioContext(),src=ac.createMediaElementSource(v),an=ac.createAnalyser(),mon=ac.createGain(),zero=ac.createGain(),dst=ac.createMediaStreamDestination();an.fftSize=2048;zero.gain.value=0;const outGain=ac.createGain();outGain.gain.value=1;src.connect(an);an.connect(zero);zero.connect(ac.destination);src.connect(mon);mon.connect(ac.destination);src.connect(outGain);outGain.connect(dst);GR={ac,src,an,mon,zero,dst,outGain}}if(msAudio&&msAudioUrl&&!msAudioNode){msAudioNode=GR.ac.createMediaElementSource(msAudio);const mg=GR.ac.createGain();mg.gain.value=msAudioVolume;msAudioNode.connect(mg);mg.connect(GR.dst);mg.connect(GR.ac.destination);GR.musicGain=mg}if(GR.musicGain)GR.musicGain.gain.value=msAudioVolume;if(GR.ac.state==='suspended')await GR.ac.resume();return GR}
 async function analyse(){if(busy)return;if(!v.duration){say('Choose a stream video in Step 1 first.');return}const{s,e,L}=rng();if(!(e-s>=10)){say('Choose a range of at least 10 seconds.');return}
 busy=cancel=false;busy=true;$('find').disabled=$('render').disabled=true;$('cancel').classList.remove('hidden');$('found').innerHTML='';moments=[];
 const td=new Float32Array(2048),fd=new Uint8Array(1024),feat=[],fvS=[],fvN=[],vc=document.createElement('canvas');vc.width=32;vc.height=18;const vx=vc.getContext('2d',{willReadFrequently:true});let pv0=null;
@@ -797,10 +848,11 @@ const w=pre||await transcribe(a,b);if(cancel)return[];const g=[];
 w.forEach((x,i)=>{x.e=Math.max(x.e,x.s+.15);if(w[i+1])x.e=Math.min(x.e,Math.max(w[i+1].s,x.s+.15))});
 let cur=[];w.forEach((x,i)=>{cur.push(x);const nx=w[i+1];if(cur.length>=num('capWords',1)||!nx||nx.s-x.e>.4||/[.?!,]$/.test(x.t)){g.push({w:cur,s:cur[0].s,e:x.e});cur=[]}});return g}
 
-async function recordClip(a,b,mime){v.pause();await seek(a);draw();const stream=exC.captureStream(60);const G=await graph();G.mon.gain.value=1;G.dst.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
+async function recordClip(a,b,mime){v.pause();if(msAudio)msAudio.pause();await seek(a);draw();const stream=exC.captureStream(60);const G=await graph();G.mon.gain.value=isMan()?msVideoVolume:1;if(G.outGain)G.outGain.gain.value=isMan()?msVideoVolume:1;G.dst.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
+let musicTimer=null;const startMusic=()=>{if(!isMan()||!msAudio||!msAudioUrl||msAudioVolume<=0)return;const pos=Math.max(0,a-msAudioOffset),remaining=Math.max(0,b-Math.max(a,msAudioOffset));try{msAudio.currentTime=pos%Math.max(.1,msAudio.duration||1)}catch(e){}msAudio.volume=1;if(G.musicGain){const g=G.musicGain.gain,now=G.ac.currentTime,fi=Math.min(10,Math.max(0,Number($('msAudioFadeIn').value)||0),remaining*.5),fo=Math.min(10,Math.max(0,Number($('msAudioFadeOut').value)||0),Math.max(0,remaining-fi));g.cancelScheduledValues(now);g.setValueAtTime(fi>0?0:msAudioVolume,now);if(fi>0)g.linearRampToValueAtTime(msAudioVolume,now+fi);if(fo>0){const fs=now+Math.max(fi,remaining-fo);g.setValueAtTime(msAudioVolume,fs);g.linearRampToValueAtTime(0,now+remaining)}}msAudio.play().catch(()=>{})};if(isMan()&&msAudio&&msAudioUrl){if(a>=msAudioOffset)startMusic();else musicTimer=setTimeout(startMusic,(msAudioOffset-a)*1000)}
 const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:exBits}),chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
 const done=new Promise((res,rej)=>{rec.onstop=()=>res(new Blob(chunks,{type:mime}));rec.onerror=()=>rej(new Error('Recording failed.'))});
-rec.start(1000);await v.play();const stop=()=>cancel||v.currentTime>=b-.03||v.ended,fin=()=>{v.pause();rec.stop()};if(v.requestVideoFrameCallback){const vt=()=>{if(stop())return fin();draw();v.requestVideoFrameCallback(vt)};v.requestVideoFrameCallback(vt)}else{const tick=()=>{if(stop())return fin();draw();requestAnimationFrame(tick)};tick()}return done}
+rec.start(1000);await v.play();const stop=()=>cancel||v.currentTime>=b-.03||v.ended,fin=()=>{v.pause();if(musicTimer)clearTimeout(musicTimer);if(msAudio)msAudio.pause();G.mon.gain.value=1;if(G.outGain)G.outGain.gain.value=1;rec.stop()};if(v.requestVideoFrameCallback){const vt=()=>{if(stop())return fin();draw();v.requestVideoFrameCallback(vt)};v.requestVideoFrameCallback(vt)}else{const tick=()=>{if(stop())return fin();draw();requestAnimationFrame(tick)};tick()}return done}
 async function titleClip(blob,sec,text,prog){const vv=document.createElement('video'),vu=URL.createObjectURL(blob);vv.muted=true;vv.src=vu;await new Promise(r=>{vv.onloadedmetadata=r;vv.onerror=r});const OW=vv.videoWidth>=1000?1080:720;URL.revokeObjectURL(vu);
 const f=new File([blob],'short.mp4',{type:'video/mp4'}),M=await cutOpen(f),S=await(M.mk?fastMkv(M):fastMp4(M));cancel=false;busy=true;OVR={text};capBase=0;clipEnd=sec;
 try{exOn(OW,OW*16/9);return await fastClip(0,sec+1,S,OW,OW*16/9,prog)}finally{OVR=null;busy=false;exOff();draw()}}
@@ -822,7 +874,7 @@ if(isMan()){segs=MS.map(x=>({a:x.a,b:x.b}));if(!segs.length){say('Add at least o
 else{const p=plan();if(!p){say('Choose an end time after the start time.');return}segs=Array.from({length:p.n},(_,i)=>({a:p.s+i*p.seg,b:p.s+(i+1)*p.seg}))}
 const canFast=!!(window.VideoEncoder&&window.VideoDecoder&&window.EncodedVideoChunk&&window.VideoFrame),canReal=!!(window.MediaRecorder&&HTMLCanvasElement.prototype.captureStream);
 if(!canFast&&!canReal){say('This browser does not support in-browser video export. Try Chrome.');return}
-let wantFast=canFast&&$('speed').value==='fast'&&$('fmt').value==='mp4';
+let wantFast=canFast&&$('speed').value==='fast'&&$('fmt').value==='mp4'&&!(isMan()&&(msAudioUrl||msVideoVolume<.999));
 const mime=canReal?($('fmt').value==='mp4'?['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4']:[]).concat(['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm']).find(m=>MediaRecorder.isTypeSupported(m)):null;
 if(!mime&&!wantFast){say('Video recording is not supported in this browser.');return}
 const OW=$('res').value==='720'?720:1080,OH=OW*16/9;
@@ -881,30 +933,73 @@ v.addEventListener('timeupdate',rngPlay);addEventListener('resize',rngSync)})();
 function tlD(){const d=v.duration;return Number.isFinite(d)&&d>0?d:0}
 function tlSnap(){MH.push(JSON.stringify(MS));if(MH.length>60)MH.shift()}
 function tlNote(t){$('tlNote').textContent=t}
-function tlReset(){const d=tlD();MS=d?[{a:0,b:d}]:[];MH=[];TZ=1;tlDraw()}
+function tlReset(){const d=tlD(),f=$('file').files[0];MS=d?[{a:0,b:d}]:[];MH=[];TZ=1;if(d&&f){try{const q=JSON.parse(localStorage.getItem('clippyManualTimeline2')||'null');if(q&&q.name===f.name&&q.size===f.size&&q.lastModified===f.lastModified&&Math.abs(q.duration-d)<1&&Array.isArray(q.clips)&&q.clips.length&&q.clips.every(x=>Number.isFinite(x.a)&&Number.isFinite(x.b)&&x.a>=0&&x.b<=d&&x.b-x.a>=TLMIN)){MS=q.clips.map(x=>({a:x.a,b:x.b}));$('tlSaveNote').textContent='Restored your saved clip edits from this browser.'}}catch(e){}}tlDraw()}
 function tlHead(){const d=tlD(),h=$('tlHead'),t=v.currentTime||0;h.style.left=(d?t/d*100:0)+'%';$('tlTime').textContent=fmt(t)+' / '+fmt(d);if(d&&TZ>1&&!tlDrag&&!TLP){const w=$('tlWrap'),x=t/d*w.clientWidth*TZ;if(x<w.scrollLeft+8||x>w.scrollLeft+w.clientWidth-8)w.scrollLeft=Math.max(0,x-w.clientWidth*.25)}}
 function tlDraw(){const d=tlD(),w=$('tlWrap');{const hz=$('tlHint');if(hz)hz.textContent=TZ>1.05?'Zoom '+TZ.toFixed(1)+'x':'Pinch to zoom'}$('tlIn').style.width=(TZ*100)+'%';const px=(w.clientWidth||340)*TZ;let h='';
 if(d){const st=[1,2,5,10,15,30,60,120,300,600,900,1800,3600,7200].find(q=>q/d*px>=64)||7200;for(let t=0;t<=d;t+=st)h+=`<span class="tk" style="left:${t/d*100}%">${fmt(t)}</span>`}
 $('tlTicks').innerHTML=h;
 $('tlSegs').innerHTML=d?MS.map((s,i)=>`<div class="tls" style="left:${s.a/d*100}%;width:${(s.b-s.a)/d*100}%;border-color:${TLC[i%5]};background:linear-gradient(135deg,${TLC[i%5]}55,#2b1050)"><b style="background:${TLC[i%5]}">${i+1}</b></div>`).join(''):'';
-$('tlList').innerHTML=MS.length?MS.map((s,i)=>`<div class="tlc${s.b-s.a>60?' long':''}" data-i="${i}"><span class="bd" style="background:${TLC[i%5]}">${i+1}</span><div class="ti"><b>Short ${i+1}</b><small>${fmt(s.a)} to ${fmt(s.b)} · ${Math.round(s.b-s.a)} s</small></div>${s.b-s.a>60?'<em>Long</em>':''}<button type="button" class="tlx" data-del="${i}" aria-label="Delete short ${i+1}"><svg width="20" height="20" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h16M10 8V5h6v3M8 8l1 13h8l1-13"/></svg></button></div>`).join(''):'<div class="small">Choose a video, then split it on the timeline.</div>';
-tlHead()}
+$('tlList').innerHTML=MS.length?MS.map((s,i)=>`<div class="tlc${s.b-s.a>60?' long':''}" data-i="${i}"><span class="bd" style="background:${TLC[i%5]}">${i+1}</span><div class="ti"><b>Short ${i+1}</b><small>${fmt(s.a)} to ${fmt(s.b)} · ${Math.round(s.b-s.a)} s</small></div>${s.b-s.a>60?'<em>Long</em>':''}<span class="ms-clipmove"><button type="button" data-up="${i}" aria-label="Move short ${i+1} earlier">↑</button><button type="button" data-down="${i}" aria-label="Move short ${i+1} later">↓</button><button type="button" data-dup="${i}" aria-label="Duplicate short ${i+1}">＋</button></span><button type="button" class="tlx" data-del="${i}" aria-label="Delete short ${i+1}"><svg width="20" height="20" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h16M10 8V5h6v3M8 8l1 13h8l1-13"/></svg></button></div>`).join(''):'<div class="small">Choose a video, then split it on the timeline.</div>';
+tlHead();if(tlSaveTimer)clearTimeout(tlSaveTimer);tlSaveTimer=setTimeout(()=>{const f=$('file').files[0],d=tlD();if(!f||!d)return;try{localStorage.setItem('clippyManualTimeline2',JSON.stringify({name:f.name,size:f.size,lastModified:f.lastModified,duration:d,clips:MS}))}catch(e){const n=$('tlSaveNote');if(n)n.textContent='Could not save edits in this browser (storage may be full).'}},250)}
 function tlSplit(){const t=v.currentTime||0,i=MS.findIndex(s=>t>s.a+TLMIN&&t<s.b-TLMIN);if(i<0){tlNote('Move the white line inside a block, at least 1 s from its ends.');return}tlSnap();const s=MS[i];MS.splice(i,1,{a:s.a,b:t},{a:t,b:s.b});tlNote('Split. Drag a block edge to trim.');tlDraw()}
 function tlRemove(i){if(!MS[i])return;tlSnap();MS.splice(i,1);tlDraw()}
 function tlPlay(i){const s=MS[i];if(!s)return;v.currentTime=s.a;tlStop=s.b;v.play()}
 function tlZoom(f){const d=tlD();if(!d)return;const w=$('tlWrap'),t=v.currentTime||0;TZ=Math.max(1,Math.min(64,TZ*f));tlDraw();w.scrollLeft=Math.max(0,t/d*w.clientWidth*TZ-w.clientWidth/2)}
+
+// Manual-only text tool. It reuses the existing title renderer and styling controls.
+(()=>{
+ const box=$('msTextBox'),audioBox=$('msAudioBox'),effectsBox=$('msEffectsBox'),tabs=[$('msClipsTab'),$('msAudioTab'),$('msTextTab'),$('msEffectsTab')];
+ const note=t=>$('msTextHelp').textContent=t;
+ const active=i=>tabs.forEach((b,j)=>b.classList.toggle('active',i===j));
+ $('msClipsTab').addEventListener('click',()=>{active(0);box.hidden=true;audioBox.hidden=true;effectsBox.hidden=true;note('Your video clips are on the timeline below. Split, trim, delete, duplicate, reorder and undo from there.')});
+ $('msTextTab').addEventListener('click',()=>{active(2);box.hidden=false;audioBox.hidden=true;effectsBox.hidden=true;box.scrollIntoView({behavior:'smooth',block:'nearest'})});
+ $('msAudioTab').addEventListener('click',()=>{active(1);audioBox.hidden=false;box.hidden=true;effectsBox.hidden=true;audioBox.scrollIntoView({behavior:'smooth',block:'nearest'});note('Add a music file, adjust its volume and choose where it starts. Music is mixed into Manual Mode exports.')});
+ $('msEffectsTab').addEventListener('click',()=>{active(3);box.hidden=true;audioBox.hidden=true;effectsBox.hidden=false;effectsBox.scrollIntoView({behavior:'smooth',block:'nearest'})});
+ $('msEffect').addEventListener('change',()=>{draw();$('msEffectsBox').querySelector('small').textContent='Applied: '+$('msEffect').selectedOptions[0].textContent+'. This look will be included in Manual Mode exports.'});
+ $('msTitleApply').addEventListener('click',()=>{
+   const t=$('msTitle').value.trim();
+   if(!t){note('Type something in the text box first.');return}
+   $('hook').value=t;
+   $('hkDur').value=$('msTitleDuration').value;
+   $('hkWhole').checked=$('msTitleWhole').checked;
+   $('hkWhole').dispatchEvent(new Event('change',{bubbles:true}));
+   $('hook').dispatchEvent(new Event('input',{bubbles:true}));
+   draw();
+   note('Text applied. It will appear on your exported clips using the selected title style.');
+ });
+ $('msTitleClear').addEventListener('click',()=>{
+   $('msTitle').value='';$('hook').value='';$('hkWhole').checked=false;
+   $('hkWhole').dispatchEvent(new Event('change',{bubbles:true}));
+   $('hook').dispatchEvent(new Event('input',{bubbles:true}));draw();
+   note('Title cleared.');
+ });
+ const audioStatus=t=>$('msAudioStatus').textContent=t;
+ $('msAudioFile').addEventListener('change',async()=>{const f=$('msAudioFile').files[0];if(!f)return;if(msAudio)msAudio.pause();if(msAudioNode){try{msAudioNode.disconnect()}catch(e){}}if(GR&&GR.musicGain){try{GR.musicGain.disconnect()}catch(e){}GR.musicGain=null}msAudioNode=null;if(msAudioUrl)URL.revokeObjectURL(msAudioUrl);msAudioUrl=URL.createObjectURL(f);msAudio=document.createElement('audio');msAudioUserPaused=false;msAudio.preload='auto';msAudio.src=msAudioUrl;msAudio.loop=true;msAudio.crossOrigin='anonymous';msAudioOffset=Math.max(0,Number($('msAudioStart').value)||0);msAudioVolume=Number($('msAudioVolume').value)/100;msAudio.addEventListener('loadedmetadata',()=>audioStatus('Loaded: '+f.name+' · '+(Number.isFinite(msAudio.duration)?msAudio.duration.toFixed(1)+' seconds':'duration unknown')+'. Music will be included in Manual Mode exports.'),{once:true});try{const G=await graph();if(G.musicGain)G.musicGain.gain.value=msAudioVolume}catch(e){}audioStatus('Loaded: '+f.name+' · '+(f.size/1048576).toFixed(1)+' MB. Music will be included in Manual Mode exports.');});
+ $('msVideoVolume').addEventListener('input',()=>{msVideoVolume=Number($('msVideoVolume').value)/100;$('msVideoVolVal').textContent=$('msVideoVolume').value+'%';if(GR)GR.mon.gain.value=msVideoVolume});
+ $('msAudioVolume').addEventListener('input',()=>{msAudioVolume=Number($('msAudioVolume').value)/100;$('msAudioVolVal').textContent=$('msAudioVolume').value+'%';if(GR&&GR.musicGain)GR.musicGain.gain.value=msAudioVolume});
+ $('msAudioStart').addEventListener('change',()=>{msAudioOffset=Math.max(0,Number($('msAudioStart').value)||0);audioStatus('Music start position set to '+msAudioOffset.toFixed(1)+' seconds on the original video timeline.')});
+ ['msAudioFadeIn','msAudioFadeOut'].forEach(id=>$(id).addEventListener('change',()=>audioStatus('Fade settings saved for export: '+Math.max(0,Number($('msAudioFadeIn').value)||0)+' s in, '+Math.max(0,Number($('msAudioFadeOut').value)||0)+' s out.')));
+ $('msAudioPreview').addEventListener('click',async()=>{if(!msAudio){audioStatus('Choose an audio file first.');return}try{const G=await graph();if(!msAudio.paused){msAudioUserPaused=true;msAudio.pause();audioStatus('Music preview paused.');return}msAudioUserPaused=false;if(G.musicGain){const now=G.ac.currentTime;G.musicGain.gain.cancelScheduledValues(now);G.musicGain.gain.setValueAtTime(msAudioVolume,now)}const t=v.currentTime||0;if(t<msAudioOffset){audioStatus('Music starts at '+msAudioOffset+' seconds. Move the video playhead forward to preview it.');return}msAudio.currentTime=Math.max(0,t-msAudioOffset)%Math.max(.1,msAudio.duration||1);await msAudio.play();audioStatus('Previewing music. Tap Preview music again to pause it.') }catch(e){audioStatus('Could not play the music file in this browser.')}});
+ $('msAudioRemove').addEventListener('click',()=>{if(msAudio)msAudio.pause();if(msAudioNode){try{msAudioNode.disconnect()}catch(e){}}if(GR&&GR.musicGain){try{GR.musicGain.disconnect()}catch(e){}GR.musicGain=null}if(msAudioUrl)URL.revokeObjectURL(msAudioUrl);msAudio=null;msAudioUrl=null;msAudioNode=null;msAudioUserPaused=false;$('msAudioFile').value='';audioStatus('Background music removed. Original video audio is unchanged.');});
+})();
+
 // Manual-only preview transport. No shared Streamer/TV controls are changed.
 $('msPlay').addEventListener('click',()=>{if(v.paused){v.play().catch(()=>{});}else v.pause()});
 $('msBack').addEventListener('click',()=>{v.currentTime=Math.max(0,(v.currentTime||0)-5);tlHead()});
 $('msForward').addEventListener('click',()=>{v.currentTime=Math.min(tlD(),(v.currentTime||0)+5);tlHead()});
 const msPlayLabel=()=>{const b=$('msPlay');if(b)b.textContent=v.paused?'▶ Play':'Ⅱ Pause'};
 v.addEventListener('play',msPlayLabel);v.addEventListener('pause',msPlayLabel);v.addEventListener('ended',msPlayLabel);
+v.addEventListener('play',()=>{if(!isMan()||!msAudio||!msAudioUrl)return;msAudioUserPaused=false;if(GR&&GR.musicGain){const now=GR.ac.currentTime;GR.musicGain.gain.cancelScheduledValues(now);GR.musicGain.gain.setValueAtTime(msAudioVolume,now)}const t=v.currentTime||0;if(t>=msAudioOffset){try{msAudio.currentTime=Math.max(0,t-msAudioOffset)%Math.max(.1,msAudio.duration||1);msAudio.play().catch(()=>{})}catch(e){}}});
+v.addEventListener('pause',()=>{if(msAudio)msAudio.pause()});
+v.addEventListener('timeupdate',()=>{if(!isMan()||!msAudio||!msAudioUrl||v.paused||msAudioUserPaused)return;const t=v.currentTime||0;if(t<msAudioOffset){msAudio.pause();return}const want=Math.max(0,t-msAudioOffset)%Math.max(.1,msAudio.duration||1);if(Math.abs((msAudio.currentTime||0)-want)>.6){try{msAudio.currentTime=want}catch(e){}}if(msAudio.paused)msAudio.play().catch(()=>{})});
 
 function tlX(e){const r=$('tlSegs').getBoundingClientRect(),d=tlD();return Math.max(0,Math.min(d,(e.clientX-r.left)/r.width*d))}
 $('tlSplit').addEventListener('click',tlSplit);
+// Beginner-friendly shortcuts are deliberately scoped to Manual Mode.
+document.addEventListener('keydown',e=>{if(!isMan()||e.altKey||e.metaKey||e.ctrlKey)return;const t=e.target,tag=(t&&t.tagName||'').toLowerCase();if(tag==='input'||tag==='textarea'||tag==='select'||t?.isContentEditable)return;if(e.code==='Space'){e.preventDefault();if(v.paused)v.play().catch(()=>{});else v.pause()}else if(e.key.toLowerCase()==='s'){e.preventDefault();tlSplit()}else if(e.key.toLowerCase()==='z'){e.preventDefault();const j=MH.pop();if(j){MS=JSON.parse(j);tlDraw()}}});
 $('tlDel').addEventListener('click',()=>{const t=v.currentTime||0,i=MS.findIndex(s=>t>=s.a&&t<=s.b);if(i<0){tlNote('Move the white line onto the block you want to delete.');return}tlRemove(i)});
 $('tlUndo').addEventListener('click',()=>{const j=MH.pop();if(j){MS=JSON.parse(j);tlDraw()}});
-$('tlList').addEventListener('click',e=>{const x=e.target.closest('[data-del]');if(x){tlRemove(+x.dataset.del);return}const c=e.target.closest('.tlc');if(c)tlPlay(+c.dataset.i)});
+$('tlList').addEventListener('click',e=>{const x=e.target.closest('[data-del]');if(x){tlRemove(+x.dataset.del);return}const up=e.target.closest('[data-up]'),dn=e.target.closest('[data-down]'),du=e.target.closest('[data-dup]');if(du){const i=+du.dataset.dup;if(MS[i]){tlSnap();MS.splice(i+1,0,{...MS[i]});tlDraw();tlNote('Clip duplicated. The copy will be exported as another short.')}return}if(up||dn){const i=+(up||dn).dataset[up?'up':'down'],j=i+(up?-1:1);if(j>=0&&j<MS.length){tlSnap();[MS[i],MS[j]]=[MS[j],MS[i]];tlDraw()}return}const c=e.target.closest('.tlc');if(c)tlPlay(+c.dataset.i)});
 $('tlSegs').addEventListener('pointerdown',e=>{const d=tlD();if(!d)return;const r=e.currentTarget.getBoundingClientRect(),x=e.clientX-r.left;let best=null,bd=16;MS.forEach((s,i)=>['a','b'].forEach(k=>{const q=Math.abs(s[k]/d*r.width-x);if(q<bd){bd=q;best={i,k}}}));tlDrag=best?{i:best.i,k:best.k,moved:false}:{head:true};if(tlDrag.head){v.currentTime=tlX(e);tlHead()}e.currentTarget.setPointerCapture(e.pointerId);e.preventDefault()});
 $('tlSegs').addEventListener('pointermove',e=>{if(!tlDrag)return;const t=tlX(e);if(tlDrag.head){v.currentTime=t;tlHead();return}if(!tlDrag.moved){tlSnap();tlDrag.moved=true}const{i,k}=tlDrag,s=MS[i],pr=MS[i-1],nx=MS[i+1];
 if(k==='a'){const adj=pr&&Math.abs(pr.b-s.a)<1e-6,lo=pr?(adj?pr.a+TLMIN:pr.b):0,nv=Math.max(lo,Math.min(s.b-TLMIN,t));if(adj)pr.b=nv;s.a=nv;v.currentTime=nv}
@@ -957,7 +1052,7 @@ const MT=[['Your video','Pick it, check the sound, trim it'],['Cut your clips','
 function upd(){const man=isMan();app.classList.toggle('man',man);app.classList.toggle('s5',cur===5);[by('STEP 2'),$('tvPanel')].forEach(e=>e&&(e.style.display=man?'none':''));$('manPanel').style.display=man?'':'none';$('countBox').style.display=man?'none':'';$('fitBox').style.display=man?'':'none';{const q=man?MT[cur]:[S[cur][1],S[cur][2]];wiz.querySelector('h1').textContent=q[0];wiz.querySelector('.t').textContent=q[1]}[...mt.children].forEach(b=>b.classList.toggle('on',+b.dataset.step===cur));{const k=ready()?nShorts():0;$('mkPill').textContent=k?'Make '+k:'Make'}{const w=$('willMake'),n=ready()?nShorts():0;if(w)w.textContent=!ready()?'':n?`This will make ${n} short${n===1?'':'s'}.`:(isMan()?'No clips yet. Open the Clips tab and split your video.':tv()||$('useList').checked?'No clips chosen yet. Go back to step 2 and press Find moments.':'');const r=$('render');if(r&&!busy&&n)r.textContent=`Render ${n} short${n===1?'':'s'}`}const V=vis();[...bars.children].forEach((b,j)=>b.style.display=V.includes(j)?'':'none');wiz.querySelector('.n').textContent='Step '+(V.indexOf(cur)+1)+' of '+V.length;lp.style.display=$('gameCtl').classList.contains('hidden')?'none':'';const n=$('nx');if(cur===0){n.disabled=!ready();n.textContent=ready()?(isMan()?'Cut clips':'Next: pick moments'):'Choose a video first'}else{n.disabled=false;if(cur===1&&!man)n.textContent='Skip or continue';else n.textContent=cur<S.length-1?'Next: '+S[nxt()][1].replace(/^(Pick your |Add a |Add |Place your |Make your )/,'').toLowerCase():'Next'}}
 nav.querySelector('#nx').onclick=()=>{if(cur<S.length-1)go(nxt())};nav.querySelector('#bk').onclick=()=>{if(cur)go(prv())};
 side.querySelectorAll('.small').forEach(el=>{if(el.id||el.closest('details')||el.classList.contains('status')||el.textContent.trim().length<50)return;const d=document.createElement('details');d.className='inf';d.innerHTML='<summary>More info</summary>';el.parentNode.insertBefore(d,el);d.append(el)});const tw=document.createElement('div');tw.id='toast';const cm=$('compat'),xb=document.createElement('button');xb.type='button';xb.setAttribute('aria-label','Close');xb.textContent='\u00d7';xb.onclick=()=>cm.classList.add('hidden');cm.parentNode.insertBefore(tw,cm);tw.append(cm,xb);side.prepend(srcBox);body.append(stage,side);const mt=document.createElement('nav');mt.id='mtabs';mt.setAttribute('aria-label','Editor');[['Clips',1,'<circle cx="7" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M9 17L19 4M17 17L7 4"/>'],['Layout',2,'<rect x="4" y="3" width="18" height="20" rx="3"/><path d="M4 11h18"/>'],['Title',3,'<path d="M5 6h16M13 6v14M9 20h8"/>'],['Captions',4,'<rect x="3" y="6" width="20" height="14" rx="3"/><path d="M10 11.5a2.5 2.5 0 100 3M18 11.5a2.5 2.5 0 100 3"/>'],['Save',5,'<path d="M13 19V6M7 12l6-6 6 6M5 22h16"/>']].forEach(([l,i,d])=>{const b=document.createElement('button');b.type='button';b.dataset.step=i;b.innerHTML='<svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg><span>'+l+'</span>';b.onclick=()=>{if(ready())go(i)};mt.append(b)});
-app.append(wiz,body,nav,mt);main.append(app);wiz.querySelector('#mkBack').onclick=()=>go(0);wiz.querySelector('#mkPill').onclick=()=>{if(ready())go(5)};$('file').addEventListener('change',()=>setTimeout(upd,60));$('mode').addEventListener('change',upd);setInterval(()=>{if(!document.hidden)upd()},1500);go(0);
+app.append(wiz,body,nav,mt);main.append(app);wiz.querySelector('#mkBack').onclick=()=>go(0);wiz.querySelector('#mkPill').onclick=()=>{if(ready())go(5)};$('file').addEventListener('change',()=>setTimeout(upd,60));$('mode').addEventListener('change',()=>{upd();if(!isMan()&&GR)GR.mon.gain.value=1});setInterval(()=>{if(!document.hidden)upd()},1500);go(0);
 
 {const mm=$('mm'),KEY='clippyMode2',LAB={game:'Streamer',tv:'TV show',manual:'Manual'};let grp='tv',sub='game',dismiss=false;
 const lock=()=>{document.body.style.overflow=mm.classList.contains('on')?'hidden':''};
