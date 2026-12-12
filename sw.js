@@ -1,4 +1,4 @@
-const CACHE='ai-stream-clipper-v32';
+const CACHE='ai-stream-clipper-v33';
 const keepCache=k=>k===CACHE||k==='clippy-ff-v1'||/transformers|huggingface/i.test(k);
 const FILES=['./','./index.html','./manifest.json','./icon.svg','./icon-32.png','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',event=>{self.skipWaiting();event.waitUntil(caches.open(CACHE).then(cache=>Promise.allSettled(FILES.map(f=>cache.add(new Request(f,{cache:'reload'}))))))});
