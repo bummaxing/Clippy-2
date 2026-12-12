@@ -274,7 +274,7 @@ function resetBoxes(){const L=$('layout').value,sz=num('fs',30)/100,fh=H*sz,cp=$
 if(L==='top')B={f:[0,0,W,fh],g:[0,fh,W,H-fh]};else if(L==='bottom')B={g:[0,0,W,H-fh],f:[0,H-fh,W,fh]};else{const w=W*sz,h=w/ar,m=30;B={g:[0,0,W,H],f:[cp[1]==='l'?m:W-w-m,cp[0]==='t'?m+40:H-h-m-40,w,h]}}}
 function refresh(){const p=plan(),t=tv(),f=$('useFace').checked;$('lenVal').textContent=fmtLen(num('len',30));$('fsVal').textContent=num('fs',30);$('gzVal').textContent=num('gz',1).toFixed(1);$('capOffVal').textContent=num('capOff',0).toFixed(2);$('capPosVal').textContent=num('capPos',72);$('markSzVal').textContent=num('markSz',20);$('markOpVal').textContent=num('markOp',85);
 $('cornerBox').classList.toggle('hidden',$('layout').value!=='corner');$('fsLabel').textContent=$('layout').value==='corner'?'Facecam width (% of short)':'Facecam height (% of short)';
-$('tvPanel').classList.remove('hidden');$('gameCtl').classList.toggle('hidden',t);$('faceBox').classList.toggle('hidden',!(f||cuFaceOn()));
+$('tvPanel').classList.remove('hidden');$('gameCtl').firstElementChild.classList.toggle('hidden',t);$('faceBox').classList.toggle('hidden',!(f||cuFaceOn()));
 $('plan').textContent=t?'TV mode: Find moments will scan the range above, using the short length from the slider.':p?`${p.n} short${p.n===1?'':'s'} of about ${fmtLen(Math.round(p.seg))} each${p.n<p.n0?` (limited from ${p.n0}, raise Number of shorts in Step 1 for more)`:''}.`:'Load a video to see the plan.'}
 const bg=document.createElement('canvas');bg.width=72;bg.height=128;const bgc=bg.getContext('2d');bgc.imageSmoothingQuality='high';
 function cover(sx,sy,sw,sh,r,fx,fy,z,c=ctx){const[dx,dy,dw,dh]=r,t=dw/dh;let cw=sw,ch=sh;if(sw/sh>t)cw=sh*t;else ch=sw/t;cw/=z;ch/=z;c.drawImage(SRC,sx+(sw-cw)*fx,sy+(sh-ch)*fy,cw,ch,dx,dy,dw,dh)}
@@ -1292,4 +1292,4 @@ if(!armed){armed=1;b.classList.add('arm');b.textContent='Tap again to erase and 
 clearTimeout(t);b.disabled=true;b.textContent='Resetting…';
 try{await resetApp();n.textContent='Done. Restarting…'}catch(e){n.textContent='Reset finished with a problem: '+((e&&e.message)||e)}
 setTimeout(()=>location.reload(),500)})}
-</script></body></html>
+</script></body></html>1
