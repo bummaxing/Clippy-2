@@ -1250,7 +1250,7 @@ T.forEach(([n,h,c],i)=>{const b=document.createElement('button');b.type='button'
 const cs=`font-family:${FNT(c[1])};color:${c[2]};`+(c[0]==='glow'?`text-shadow:0 0 8px ${c[4]};font-style:italic;`:'-webkit-text-stroke:2px #000;paint-order:stroke fill;');
 b.innerHTML=`<div class="tp"><span style="${stl(h[0],h[1],h[2],h[3])}">${h[5]?'WAIT FOR IT':'Wait for it'}</span><div style="${cs}">this is <i style="color:${c[3]};font-style:inherit">so</i> good</div></div><b>${n}</b>`;
 b.onclick=()=>ap(i);G.append(b)})}
-app.append(wiz,body,nav,mt);main.append(app);const cuIds=['useFace','fitWhole','customLay'],cuUi=()=>{const on=isMan()&&$('customLay').checked;$('cuBox').classList.toggle('hidden',!on);$('cuFaceCtl').classList.toggle('hidden',!$('cuFace').checked);const t=$('mode').value==='tv';$('tvLay').classList.toggle('hidden',!t);$('tvFaceCtl').classList.toggle('hidden',!$('tvFaceOn').checked);fr.style.display=(on||t)?'none':''};
+app.append(wiz,body,nav,mt);main.append(app);const cuIds=['useFace','fitWhole','customLay'],cuUi=()=>{const on=isMan()&&$('customLay').checked;$('cuBox').classList.toggle('hidden',!on);$('cuFaceCtl').classList.toggle('hidden',!$('cuFace').checked);const t=$('mode').value==='tv';$('tvLay').classList.toggle('hidden',!t);$('tvFaceCtl').classList.toggle('hidden',!$('tvFaceOn').checked);fr.style.display=(on||t)?'none':''};window.cuUi=cuUi;window.watchShort=watchShort;window.shortRanges=shortRanges;
 cuIds.forEach(id=>$(id).addEventListener('change',()=>{if($(id).checked)cuIds.forEach(o=>{if(o!==id&&$(o).checked){$(o).checked=false;$(o).dispatchEvent(new Event('change',{bubbles:true}))}});cuUi();draw()}));
 ['cuBg','cuSz','cuX','cuY','cuFace','cuFs','cuFx','cuFy'].forEach(id=>$(id).addEventListener('input',()=>{lyLabels();cuUi();draw()}));
 ['tvBg','tvBlur','tvPix','tvDim','tvSat','tvBz','tvSz','tvX','tvY','tvRot','tvRad','tvBw','tvBc','tvSh','tvOp','tvFs','tvFx','tvFy','tvFr','tvFb'].forEach(id=>$(id).addEventListener('input',()=>{lyLabels();draw()}));
@@ -1292,4 +1292,4 @@ if(!armed){armed=1;b.classList.add('arm');b.textContent='Tap again to erase and 
 clearTimeout(t);b.disabled=true;b.textContent='Resetting…';
 try{await resetApp();n.textContent='Done. Restarting…'}catch(e){n.textContent='Reset finished with a problem: '+((e&&e.message)||e)}
 setTimeout(()=>location.reload(),500)})}
-</script></body></html>1
+</script></body></html>
