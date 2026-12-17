@@ -729,6 +729,14 @@ if(y.id===0xD7)r.num=mkUint(t,d,n);else if(y.id===0x83)r.type=mkUint(t,d,n);else
 else if(y.id===0xE0||y.id===0xE1){let z=d;const ze=d+n;while(z<ze){const w=mkEl(t,z);if(!w||w.unk)break;const wd=z+w.hs;
 if(w.id===0xB0)r.w=mkUint(t,wd,w.size);else if(w.id===0xBA)r.h=mkUint(t,wd,w.size);else if(w.id===0x9F)r.ch=mkUint(t,wd,w.size);else if(w.id===0xB5)r.rate=w.size===8?dvw(wd,8).getFloat64(0):dvw(wd,4).getFloat32(0);z=wd+w.size}}
 q=d+n}out.push(r)}p=e2}return out}
+// Splits a laced Matroska block (Xiph=1, fixed-size=2, EBML=3) into its individual frames. d starts at the frame-count byte.
+function mkUnlace(d,lace){const n=d[0]+1,sz=[];let p=1;
+  if(lace===1){for(let i=0;i<n-1;i++){let s=0,v;do{if(p>=d.length)throw new Error('bad lacing');v=d[p++];s+=v}while(v===255);sz.push(s)}}
+  else if(lace===3){const f=mkVint(d,p,false);if(!f)throw new Error('bad lacing');sz.push(f.v);p+=f.l;for(let i=1;i<n-1;i++){const g=mkVint(d,p,false);if(!g)throw new Error('bad lacing');sz.push(sz[i-1]+g.v-(Math.pow(2,7*g.l-1)-1));p+=g.l}}
+  else if(lace===2){const e=Math.floor((d.length-1)/n);for(let i=0;i<n-1;i++)sz.push(e)}
+  else throw new Error('bad lacing');
+  const used=sz.reduce((a,b)=>a+b,0);if(sz.some(x=>x<0)||p+used>d.length)throw new Error('bad lacing');sz.push(d.length-p-used);
+  const out=[];for(const x of sz){out.push(d.subarray(p,p+x));p+=x}return out}
 function fastMkv(M){
 const T=mkTracks(M.trk),vt=T.find(t=>t.num===M.vt),at=T.find(t=>t.type===2),c=vt.codec||'';let codec,desc;
 if(vt.enc||(at&&at.enc))throw new Error('this MKV uses compressed tracks');
@@ -745,7 +753,7 @@ const cj=Math.max(st.ci,mkCl(C,(b+1)/tk)),vs=[],au=[];
 for(let i=st.ci;i<=cj;i++){const bf=i===st.ci?st.bf:await rd(C[i].s,C[i].e),P=i===st.ci?st.P:mkParse(bf,C[i].hs);
 P.out.forEach((x,j)=>{const t=(P.tc+x.rel)*tk;
 if(x.tr===M.vt){if(i===st.ci&&j<st.k)return;if(t<=b+1)vs.push({pts:t,key:x.key,data:bf.subarray(x.ps,x.pe)})}
-else if(at&&x.tr===at.num){if(x.lace)throw new Error('the audio uses lacing');au.push({pts:t,data:bf.subarray(x.ps,x.pe)})}})}
+else if(at&&x.tr===at.num){const fr=x.lace?mkUnlace(bf.subarray(x.ps,x.pe),x.lace):[bf.subarray(x.ps,x.pe)],fd=1024/(at.rate||48000);fr.forEach((d,q)=>au.push({pts:t+q*fd,data:d}))}})}
 return{vs,audio(T0,tEnd){if(!at)return null;let k0=0;au.forEach((x,i)=>{if(x.pts<=T0+1e-6)k0=i});const sel=au.slice(k0).filter(x=>x.pts<tEnd),rate=Math.round(at.rate);if(!sel.length)return null;
 const buf=m4cat(sel.map(x=>x.data));return{ts:rate,stsd:aacStsd(at.ch||2,rate,at.priv),sizes:sel.map(x=>x.data.length),dts:sel.map(x=>Math.round((x.pts-sel[0].pts)*rate)),lastDur:1024,skip:Math.max(0,Math.round((T0-sel[0].pts)*rate)),runs:[{spc:sel.length,len:buf.length,blob:buf}]}}}}}
 }
